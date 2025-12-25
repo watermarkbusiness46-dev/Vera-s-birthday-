@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Vera 💖🎉</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(270deg,
+      #ff5fd7, #ff9a9e, #fbc2eb, #a18cd1, #84fab0, #8fd3f4
+    );
+    background-size: 600% 600%;
+    animation: bgMove 10s ease infinite;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  @keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+
+  /* Floating hearts & sparkles */
+  .heart {
+    position: absolute;
+    bottom: -30px;
+    font-size: 26px;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0) rotate(0deg); opacity: 1; }
+    to { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Closed card */
+  .closed-card {
+    background: white;
+    padding: 35px 50px;
+    border-radius: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    cursor: pointer;
+    text-align: center;
+    animation: bounce 2s infinite;
+    z-index: 2;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .closed-card h2 {
+    color: #ff2f92;
+    margin: 10px 0;
+  }
+
+  /* Open card */
+  .card {
+    display: none;
+    background: white;
+    width: 90%;
+    max-width: 450px;
+    padding: 35px;
+    border-radius: 35px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    text-align: center;
+    animation: popIn 1s ease;
+    z-index: 2;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.4) rotate(-10deg); opacity: 0; }
+    80% { transform: scale(1.05) rotate(2deg); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+  }
+
+  h1 {
+    font-size: 32px;
+    background: linear-gradient(90deg, #ff2f92, #ffb347, #8e2de2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: wiggle 2s infinite;
+  }
+
+  @keyframes wiggle {
+    0% { transform: rotate(0); }
+    25% { transform: rotate(1deg); }
+    50% { transform: rotate(-1deg); }
+    75% { transform: rotate(1deg); }
+    100% { transform: rotate(0); }
+  }
+
+  p {
+    color: #444;
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .love {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff2f92;
+    margin-top: 15px;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  .from {
+    margin-top: 25px;
+    font-size: 18px;
+    color: #8e2de2;
+    font-weight: bold;
+  }
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- Closed Card -->
+<div class="closed-card" id="closedCard" onclick="openCard()">
+  🎁🎂💖
+  <h2>Tap me 🎉</h2>
+  <p>A special surprise for Vera ✨</p>
+</div>
+
+<!-- Open Card -->
+<div class="card" id="openCard">
+  🎉🎈💖
+  <h1>Happy Birthday, Vera!</h1>
+
+  <p>
+    Today is your day — and I really hope you feel
+    how special you are. Your smile, your kindness,
+    and the way you make people feel comfortable
+    honestly means more than you know.
+  </p>
+
+  <p>
+    You bring such a positive energy into the world,
+    and just talking to you can make a bad day better.
+    You’re rare, genuine, and truly one of a kind ✨
+  </p>
+
+  <p>
+    I hope this new year brings you happiness,
+    confidence, laughter, and moments that make
+    you proud of who you are 🌈
+  </p>
+
+  <div class="love">
+    I love you ❤️
+  </div>
+
+  <div class="from">
+    — Adriaan 💫
+  </div>
+</div>
+
+<script>
+  function openCard() {
+    document.getElementById("closedCard").style.display = "none";
+    document.getElementById("openCard").style.display = "block";
+    startConfetti();
+  }
+
+  // Floating hearts & sparkles
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = ["❤️","💖","💗","💞","💕","✨","🌸","🎉"][Math.floor(Math.random()*8)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+  }
+  setInterval(createHeart, 180);
+
+  // Confetti
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const confetti = [];
+
+  function startConfetti() {
+    for (let i = 0; i < 240; i++) {
+      confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        size: Math.random() * 8 + 4,
+        speed: Math.random() * 5 + 2,
+        color: `hsl(${Math.random() * 360}, 100%, 60%)`
+      });
+    }
+    requestAnimationFrame(updateConfetti);
+  }
+
+  function updateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(c => {
+      ctx.fillStyle = c.color;
+      ctx.fillRect(c.x, c.y, c.size, c.size);
+      c.y += c.speed;
+    });
+    requestAnimationFrame(updateConfetti);
+  }
+</script>
+
+</body>
+</html>
